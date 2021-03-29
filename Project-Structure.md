@@ -1,3 +1,6 @@
+![](https://user-images.githubusercontent.com/10975610/112839945-0d2a2e00-909f-11eb-9bea-fdd30c89f1c7.png)
+
+
 ## Top level scripts: 
 * run_fishnchips.py - train, validate, test a model with console interface
 * {train, validate, test}_fishnships.py just runs training, validation and testing separatelly
