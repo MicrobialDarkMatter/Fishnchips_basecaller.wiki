@@ -19,3 +19,35 @@
 * num_heads - number of attention heads
 > ! d_model % num_heads == 0
 * dropout_rate
+
+### Training
+* data - path to training data hdf5 file
+* epochs
+* patience - number of epochs to train without improvement (when validation accuracy improves, patience is reset). e.g. 300
+* warmup - warmup epochs ( patience is reset after each epoch )
+* batches - defines how many batches make an epoch (e.g. 1000 )
+> This should be adjusted with signal window size due to performance 
+* batch_size
+* buffer_size - how many reads should be loaded, segmented into windows, and shuffled to create training batches 
+* lr_mult - see appendix of _Improving base calling accuracy with Transofrmers_
+* signal_window_stride - the overlap of signal windows during segmentation
+
+### Validation
+* data - path to validation data hdf5 file
+* batch_size
+* buffer_size - legacy parameter that can be emited and does not influence any workflow
+* signal_window_stride - For validation, set this to signal_window_size
+
+### Testing
+* batch_size
+* buffer_size - legacy parameter that can be emited and does not influence any workflow
+* signal_window_stride - overlap, which determines how predictions are assembled
+> * signal_window_stride < signal_window_size => assembler will be used to compute alignment and consensus of predicted sequences
+> * signal_window_stride == signal_window_size => predications witll be concatinated 
+> * signal_window_stride > signal_window_size => error
+* save_predictions - save predications as a fasta file
+* reads - number of reads to run within a data directory
+* bacteria - describes test data (this list will be enumerated, such that e.g. if reads parameter is 20, 20 reads will be inferred for each element):
+> * name - will be used for reports, and evaluation filenames
+> * data - folder containing fast5 files
+> * reference - path to the reference genome of this particular bacteria
